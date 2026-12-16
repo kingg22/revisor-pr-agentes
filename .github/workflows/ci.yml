@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Construir el sandbox
+        run: docker build -t revisor-sandbox:1 sandbox
+      - name: Pruebas unitarias y de aislamiento
+        run: uv run pytest -v
+      - name: Generar el repositorio de ejemplo
+        run: |
+          git config --global user.name ci
+          git config --global user.email ci@example.invalid
+          uv run python repo_ejemplo/crear_repo.py
