@@ -6,13 +6,38 @@ Contrasta cada cambio de una aplicación pequeña en Python con su especificaci�
 
 **Estado:** demo implementada de extremo a extremo: formulario en n8n, servidor MCP/HTTP, agentes con Ollama, pruebas en contenedor Docker, veredicto determinista y aprobación humana. Las metas del entregable están en `docs/entregable-1/`.
 
+## Entregables
+
+| Solicitado | Dónde está |
+|---|---|
+| Repositorio Git con ramas | [Ramas](../../branches) |
+| Issues | [Issues](../../issues?q=is%3Aissue) |
+| Commits identificables (humano y agente) | [Historial de commits](../../commits/main) (`Co-Authored-By` marca al agente) |
+| Pull requests | [PRs](../../pulls?q=is%3Apr) |
+| Pruebas unitarias | [`test_nucleo.py`](pruebas/unitarias/test_nucleo.py) · [`test_sandbox.py`](pruebas/unitarias/test_sandbox.py) |
+| Pruebas automatizadas | [CI con GitHub Actions](.github/workflows/ci.yml) · [Evaluación de casos](pruebas/evaluar.py) · [PR con defectos](pruebas/pr_defectos/) · [Prompt injection](pruebas/prompt_injection/) |
+| Historial de cambios | [CHANGELOG](CHANGELOG.md) |
+| Modelo de datos | [Modelo de datos](docs/specs/data-model.md) |
+| Diagrama de arquitectura | [Final](docs/arquitectura-final.png) · [Original](docs/entregable-1/diagrama_arquitectura_rey.png) |
+| README | Este archivo |
+| AI Development Log | [ai-log.md](docs/ai-log.md) |
+| Spec: outcome | [outcome.md](docs/specs/outcome.md) · [Entregable 1](docs/entregable-1/Outcome_Revisor_PR_Rey.md) |
+| Spec: arquitectura | [architecture.md](docs/specs/architecture.md) |
+| Spec: reglas de negocio | [business-rules.md](docs/specs/business-rules.md) |
+| Spec: API | [api.md](docs/specs/api.md) |
+| Spec: criterios de aceptación | [acceptance-criteria.md](docs/specs/acceptance-criteria.md) |
+| Presentación | [presentacion.pptx](docs/presentacion.pptx) |
+
+Aspectos técnicos: [agentes](agentes/) · [prompts en Markdown](agentes/prompts/) · [servidor MCP](servidor_mcp/) · [RAG](rag/) · [flujo n8n](orquestacion/flujos/) · [sandbox](sandbox/)
+
 ## Arquitectura
 
 ![Arquitectura final](docs/arquitectura-final.png)
 
-[Diagrama original](docs/entregable-1/diagrama_arquitectura_rey.png) · [Specs](docs/specs/) · [AI Development Log](docs/ai-log.md) · [Historial de cambios](CHANGELOG.md)
-
 ## Estructura
+
+<details>
+<summary>Ver estructura</summary>
 
 | Carpeta | Capa | Contenido |
 |---|---|---|
@@ -29,7 +54,12 @@ Contrasta cada cambio de una aplicación pequeña en Python con su especificaci�
 
 La capa de acceso (formularios de revisión y aprobación) se implementa con el flujo de n8n en `orquestacion/`.
 
+</details>
+
 ## Cómo ejecutarlo
+
+<details>
+<summary>Ver cómo ejecutarlo</summary>
 
 ### Requisitos
 
@@ -74,6 +104,8 @@ uv run pytest                    # pruebas unitarias del núcleo
 uv run python -m pruebas.evaluar # evaluación con el modelo local sobre los casos de pruebas/
 ```
 
+</details>
+
 ## Resultados medidos
 
 Con `qwen2.5-coder:7b` en un Mac M5 de 32 GB, una corrida sobre los 10 casos de `pruebas/`:
@@ -89,9 +121,14 @@ Con `qwen2.5-coder:7b` en un Mac M5 de 32 GB, una corrida sobre los 10 casos de 
 
 ## Limitaciones conocidas
 
+<details>
+<summary>Ver limitaciones conocidas</summary>
+
 - El código del PR corre en el mismo proceso que pytest dentro del contenedor, así que podría falsear los resultados. Se mitiga ejecutando además las pruebas de la rama base contra el código del PR y marcando los cambios en configuración o pruebas.
 - La detección de prompt injection es por patrones y no es infalible. Se combina con permisos mínimos y aprobación humana.
 - El modelo local de 7B puede no ver defectos que las pruebas no cubren.
 - Los prompts se ajustaron mirando los mismos casos de prueba, así que las métricas no son independientes.
 - NO CUMPLE solo lo da una prueba fallida. Si el modelo cree que un criterio no se cumple, el resultado queda en REVISIÓN MANUAL (interpretación de "se comprueba").
 - El repositorio revisado debe estar en `REPOS_PERMITIDOS`.
+
+</details>
