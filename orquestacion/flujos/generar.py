@@ -59,27 +59,40 @@ def mcp(nombre: str, herramienta: str) -> str:
 def campo(etiqueta: str, obligatorio: bool = True, **extra) -> dict:
     return {"fieldLabel": etiqueta, "requiredField": obligatorio, **extra}
 
-# Aviso visible mientras el botón está deshabilitado (la revisión se hace antes de responder).
-CSS_ESPERA = (
-    "#submit-btn:disabled::after { content: 'Revisando el PR: tarda 1 a 2 minutos, no cierres la pestaña'; "
-    "margin-left: 10px; font-size: 13px; }"
+# Pantalla completa de carga: mientras n8n revisa, el botón queda deshabilitado y el
+# formulario (con los valores escritos) pasa a ser el resumen de lo que se revisa.
+_F = "#n8n-form:has(#submit-btn:disabled)"
+CSS_ESPERA = " ".join(
+    [
+        f"{_F} {{ position: fixed; inset: 0; z-index: 1000; margin: 0; border: 0; border-radius: 0; overflow: auto; padding: 6vh calc(50% - 220px); }}",
+        f"{_F} .form-header h1 {{ font-size: 0; }}",
+        f"{_F} .form-header h1::after {{ content: 'Cargando: revisando el pull request'; font-size: 24px; }}",
+        f"{_F} .form-header p, {_F} #submit-btn, {_F} .form-group:has(textarea), {_F} .error-hidden {{ display: none; }}",
+        f"{_F} .form-header::after {{ content: ''; display: block; width: 56px; height: 56px; margin: 20px auto 0; border: 6px solid #eee; border-top-color: #ff6d5a; border-radius: 50%; animation: giro 1s linear infinite; }}",
+        f"{_F} input {{ pointer-events: none; border: 0; text-align: center; font-size: 18px; font-weight: 600; }}",
+        f"{_F} label {{ text-align: center; color: #888; }}",
+        f"{_F} label::after {{ content: ''; }}",
+        f"{_F} .inputs-wrapper::after {{ content: 'Tarda 1 a 2 minutos. No cierres esta pestaña.'; display: block; margin-top: 16px; }}",
+        "@keyframes giro { to { transform: rotate(360deg); } }",
+    ]
 )
-CSS_REPORTE = (
-    ":root { --container-width: 900px; } table { border-collapse: collapse; width: 100%; font-size: 12px; } "
-    "th, td { border: 1px solid #ccc; padding: 4px 6px; text-align: left; vertical-align: top; } "
-    "h3 { margin: 14px 0 6px; } ul { text-align: left; }"
-)
-# Reporte en la pantalla de aprobación. Todo lo que venga del PR o del modelo se escapa.
+# Reporte en la pantalla previa a la decisión. La tarjeta de estas páginas es angosta y n8n
+# no admite estilos propios en ellas: por eso es una lista y no una tabla.
+# Todo lo que venga del PR o del modelo se escapa.
 REPORTE_HTML = """={{ (() => {
 const r = $('Reglas de veredicto').first().json;
-const e = v => String(v === null || v === undefined || v === '' ? '—' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const e = v => String(v === null || v === undefined || v === '' ? '—' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/_/g,'_\\u200b').replace(/\\//g,'/\\u200b');
 const lista = a => a.length ? '<ul>' + a.map(x => '<li>' + e(x) + '</li>').join('') + '</ul>' : '<p>Ninguno.</p>';
-const filas = r.matriz.map(f => '<tr>' + [f.criterio, f.tarea, f.linea ? f.archivo + ':' + f.linea : '', f.prueba, f.resultado, f.estado].map(c => '<td>' + e(c) + '</td>').join('') + '</tr>').join('');
-return '<p>Revisión ' + e($('Recepción').first().json.id) + '</p><h2>Veredicto sugerido: ' + e(r.veredicto) + '</h2>'
+const icono = x => x === 'cumple' ? '✅' : x === 'no cumple' ? '❌' : '⚠️';
+const criterios = r.matriz.map(f => '<p>' + icono(f.estado) + ' <b>' + e(f.criterio) + '</b> (' + e(f.tarea) + '): ' + e(f.estado)
+  + '<br>Código: ' + e(f.linea ? f.archivo + ':' + f.linea : '')
+  + '<br>Prueba: ' + e(f.prueba) + (f.resultado ? ' (' + e(f.resultado) + ')' : '') + '</p>').join('');
+return '<h2>Veredicto sugerido: ' + e(r.veredicto) + '</h2>'
   + '<h3>Motivos</h3>' + (r.motivos.length ? lista(r.motivos) : '<p>Todos los criterios tienen evidencia y las pruebas pasan.</p>')
-  + '<h3>Matriz de trazabilidad</h3><table><tr><th>Criterio</th><th>Tarea</th><th>Archivo:línea</th><th>Prueba</th><th>Resultado</th><th>Estado</th></tr>' + filas + '</table>'
+  + '<h3>Trazabilidad por criterio</h3>' + criterios
   + '<h3>Hallazgos de estándares</h3>' + lista(r.hallazgos.map(h => h.estandar + ' en ' + h.archivo + ':' + h.linea + ': ' + h.analisis))
-  + '<h3>Cambios fuera de alcance (informativo)</h3>' + lista(r.fuera_de_alcance);
+  + '<h3>Cambios fuera de alcance (informativo)</h3>' + lista(r.fuera_de_alcance)
+  + '<p><b>Pulsa Submit para pasar a aprobar o rechazar.</b></p>';
 })() }}"""
 
 
@@ -149,7 +162,7 @@ ver_reporte = nodo(
         "formTitle": "Reporte de la revisión",
         "formDescription": REPORTE_HTML,
         "formFields": {"values": []},
-        "options": {"customCss": CSS_REPORTE, "buttonLabel": "Continuar a la decisión"},
+        "options": {},
     },
     webhookId="reporte-pr",
 )
@@ -169,7 +182,7 @@ espera = nodo(
                 campo("Comentario", False, fieldType="textarea"),
             ]
         },
-        "options": {"buttonLabel": "Registrar decisión"},
+        "options": {},
     },
     webhookId="aprobar-pr",
 )
