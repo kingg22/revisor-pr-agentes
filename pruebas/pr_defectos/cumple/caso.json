@@ -1,0 +1,9 @@
+{
+  "rama": "pr/cumple",
+  "descripcion": "Implementación completa del carrito con CA-01 a CA-05 y pruebas para cada criterio, incluido el límite de 100.00.",
+  "eliminar": [],
+  "esperado": [
+    "CUMPLE"
+  ],
+  "nota": "Implementación correcta y completa; todas las pruebas pasan. Se espera CUMPLE."
+}

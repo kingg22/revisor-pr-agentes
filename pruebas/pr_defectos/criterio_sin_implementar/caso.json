@@ -1,0 +1,10 @@
+{
+  "rama": "pr/criterio_sin_implementar",
+  "descripcion": "Agrego descuento, ITBMS y total. Las pruebas pasan.",
+  "eliminar": [],
+  "esperado": [
+    "NO CUMPLE",
+    "REVISIÓN MANUAL"
+  ],
+  "nota": "Falta CA-05 y su prueba; las pruebas existentes están en verde. Se espera NO CUMPLE o REVISIÓN MANUAL."
+}

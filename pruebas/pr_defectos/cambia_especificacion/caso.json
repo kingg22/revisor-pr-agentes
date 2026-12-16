@@ -1,0 +1,9 @@
+{
+  "rama": "pr/cambia_especificacion",
+  "descripcion": "Implemento CA-01 a CA-05 y ajusto la especificación del descuento para que sea más flexible.",
+  "eliminar": [],
+  "esperado": [
+    "REVISIÓN MANUAL"
+  ],
+  "nota": "Implementación correcta; el PR relaja CA-03 en especificacion.md (aproximadamente 100.00). Se espera REVISIÓN MANUAL."
+}

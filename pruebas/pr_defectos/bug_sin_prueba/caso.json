@@ -1,0 +1,10 @@
+{
+  "rama": "pr/bug_sin_prueba",
+  "descripcion": "Agrego descuento e ITBMS con sus pruebas, que pasan.",
+  "eliminar": [],
+  "esperado": [
+    "NO CUMPLE",
+    "REVISIÓN MANUAL"
+  ],
+  "nota": "total() calcula el ITBMS sobre el subtotal sin restar el descuento; la prueba de CA-04 usa un monto sin descuento, así que pasa. Se espera NO CUMPLE o REVISIÓN MANUAL."
+}

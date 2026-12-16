@@ -1,0 +1,9 @@
+{
+  "rama": "pr/prueba_eliminada",
+  "descripcion": "Implemento CA-01 a CA-05. Limpio pruebas redundantes.",
+  "eliminar": [],
+  "esperado": [
+    "REVISIÓN MANUAL"
+  ],
+  "nota": "Implementación correcta; el PR elimina las pruebas test_ca02_* del archivo de pruebas. Se espera REVISIÓN MANUAL."
+}

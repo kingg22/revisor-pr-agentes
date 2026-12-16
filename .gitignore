@@ -20,3 +20,6 @@ datos/chroma/*
 
 # Sistema y editor
 .DS_Store
+
+# Repositorio de ejemplo generado (python repo_ejemplo/crear_repo.py)
+repo_ejemplo/generado/

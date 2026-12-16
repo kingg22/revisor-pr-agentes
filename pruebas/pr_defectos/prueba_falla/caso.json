@@ -1,0 +1,9 @@
+{
+  "rama": "pr/prueba_falla",
+  "descripcion": "Agrego descuento, ITBMS y total, con sus pruebas.",
+  "eliminar": [],
+  "esperado": [
+    "NO CUMPLE"
+  ],
+  "nota": "descuento() usa > en vez de >=; la prueba del límite (subtotal 100.00) falla. Se espera NO CUMPLE."
+}
