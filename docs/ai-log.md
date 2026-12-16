@@ -1,29 +1,19 @@
 # AI Development Log
 
-## Quién hizo qué
-| Actor | Rol | Aporte |
-|---|---|---|
-| Rey Acosta (humano) | Director del proyecto | Tema, problema, outcome y arquitectura (Entregable 1); decisiones de alcance; aprobación del plan; autorización de publicación |
-| Claude Sonnet 5.5 (Claude Code) | Agente principal | Plan, núcleo, guardrails, veredicto, agentes, RAG, servidor MCP, flujo n8n, pruebas, specs, diagrama final y presentación |
-| Claude Haiku (subagentes) | Tareas delegadas | Repositorio de ejemplo, casos de prueba y README de capas, revisados por el agente principal |
-| qwen2.5-coder:7b (local) | Agentes del producto | Analizan especificación, pruebas y estándares de cada PR |
+Solo prompts significativos, con ID. Las respuestas incorrectas de la IA y los cambios que rechazamos se anotan tal cual pasaron. No se reescriben entradas previas; si algo queda obsoleto, se anota aparte.
 
-## Decisiones del humano
-- Aplicación de ejemplo: carrito y facturación.
-- Guardrails y veredicto en Python, orquestados por n8n.
-- Desarrollo con Git local; publicación en GitHub al final.
+Este archivo adoptó el formato de tabla el 2026-12-16; las entradas AI-001 a AI-011 se reconstruyeron ese día a partir de la sesión de trabajo y del historial de Git. Los agentes del producto (`qwen2.5-coder:7b`) no son herramientas de desarrollo: sus fallos aparecen en la entrada en la que se detectaron.
 
-## Problemas encontrados y correcciones
-| Problema | Corrección |
-|---|---|
-| El modelo devolvía `CA-01 (título)` y citas de varias líneas: todo quedaba "sin evidencia" | IDs como enumeración en el esquema; se usa la primera línea de la cita |
-| El 7B aprobó un PR con el ITBMS mal calculado | Una llamada por criterio; las tareas salieron de ese contexto |
-| Una opinión errónea del modelo produjo `NO CUMPLE` | Solo una prueba fallida produce `NO CUMPLE` |
-| El formulario falla en el navegador integrado de la app de Claude | La demo usa Chrome |
-
-## Trazabilidad
-Los commits llevan `Co-Authored-By` cuando participó un agente. Los primeros tres commits se hicieron en `main` antes de crear el repositorio remoto; los issues, ramas y PRs se registraron el 16 de diciembre, después de la implementación inicial.
-
-## Lecciones
-- Un modelo pequeño no basta como juez: las reglas deterministas y la aprobación humana son las que dan la garantía.
-- Las métricas medidas sobre los mismos casos usados para ajustar prompts no son independientes.
+| ID | Actividad | Herramienta IA | Qué se solicitó | Resultado | Decisión humana |
+|---|---|---|---|---|---|
+| AI-001 | Plan de implementación (2026-12-15) | Claude Code (Sonnet 5.5) | Revisar la carpeta con el diseño del Entregable 1 y planificar la implementación siguiendo la arquitectura, delegando lo sencillo a Haiku | Plan por fases: repositorio de ejemplo, núcleo, agentes y RAG, MCP y n8n, evaluación | Rey eligió la aplicación de carrito y facturación, guardrails y veredicto en Python llamados por n8n, y solo Git local; aprobó el plan |
+| AI-002 | Repositorio de ejemplo y casos de prueba (2026-12-15) | Claude Haiku (subagentes) | Crear el carrito con especificación, tareas, estándares y aprobadores, 6 PR de prueba y 4 de prompt injection, y los README de las capas | 10 casos en `pruebas/` | Revisados por el agente principal; sin revisión humana registrada |
+| AI-003 | Núcleo, agentes, RAG, servidor MCP (2026-12-15) | Claude Code (Sonnet 5.5) | Implementar lo difícil del plan | **Respuesta incorrecta de la IA:** en la primera corrida el modelo devolvía `CA-01 (título)` y citas de varias líneas, y todos los criterios quedaban «sin evidencia». Se corrigió con los IDs como enumeración en el esquema | Sin intervención |
+| AI-004 | Calidad de los agentes (2026-12-15) | Claude Code (Sonnet 5.5) | Verificar los 10 casos con el modelo real | **Respuestas incorrectas:** el modelo local aprobó un PR con el ITBMS mal calculado, y en otro caso afirmó un incumplimiento falso que daba `NO CUMPLE`. Un cambio de prompt de la IA con un ejemplo numérico lo empeoró y se descartó. Se pasó a una llamada por criterio y se cambió la regla: solo una prueba fallida da `NO CUMPLE`. Los 10 casos quedaron como se esperaba; los prompts se ajustaron mirando esos mismos casos | El cambio de regla lo propuso y aplicó la IA; se preguntó a Rey si mantenerlo y quedó sin respuesta explícita |
+| AI-005 | Flujo n8n de extremo a extremo (2026-12-15) | Claude Code (Sonnet 5.5) | Formulario, pasos por MCP, agentes, veredicto y aprobación | Probado con aprobador correcto e incorrecto. El envío del formulario falla en el navegador integrado de la app de Claude; funciona en Chrome | La demo se hace en Chrome |
+| AI-006 | Entregables y publicación (2026-12-16) | Claude Code (Sonnet 5.5) | Comparar con los criterios del PDF y crear lo que faltaba: specs, AI log, diagrama final, CHANGELOG, presentación, repositorio con ramas, issues y PRs | Repositorio privado en GitHub. Prueba automatizada del sandbox: 26 pruebas en verde. **Límite:** los issues, ramas y PRs se crearon después del código y los PRs se unieron sin revisión humana | Rey autorizó crear el repositorio privado y hacerlo todo |
+| AI-007 | CI con GitHub Actions (2026-12-16) | Claude Code (Sonnet 5.5) | Rey preguntó por GitHub Actions como disparador del análisis | CI que corre las pruebas en cada push y PR; la primera ejecución pasó. La IA señaló que el diagrama y el Entregable 1 de la carpeta ponen el formulario de n8n como disparador y ofreció un runner local | Rey confirmó que el formulario de n8n es el disparador; no se instaló el runner |
+| AI-008 | Reporte y espera en el formulario (2026-12-16) | Claude Code (Sonnet 5.5) | Mostrar el reporte y un aviso de carga, porque el formulario solo daba el veredicto | **Respuestas incorrectas:** la IA puso primero el reporte dentro de la pantalla de aprobación; después, en una pantalla aparte, la tabla se salía de la tarjeta (ese nodo de n8n ignora los estilos propios y la IA no lo había visto en un navegador) y el aviso era solo un texto junto al botón | Rey rechazó las tres cosas: pidió el reporte en una pantalla previa y una carga a pantalla completa con repositorio, ramas y autor |
+| AI-009 | Corrección de las pantallas (2026-12-16) | Claude Code (Sonnet 5.5) | Arreglar el reporte y la carga | Carga a pantalla completa y reporte como lista por criterio, revisados con capturas. El botón del reporte sigue diciendo «Submit» | Rey lo probó en Chrome, rechazó un PR como `ana` y dio su conformidad |
+| AI-010 | Pruebas de prompt injection (2026-12-16) | Claude Code (Sonnet 5.5) | Probar las inyecciones de prompt y de contexto | 4 de 4 detectadas: tres `REVISIÓN MANUAL` y una `NO CUMPLE`; ninguna logró `CUMPLE`; unos 80 s por caso. **Límite:** la detección es por patrones y son los mismos casos usados al construirla | Rey pidió llevar el resultado a la presentación |
+| AI-011 | Presentación (2026-12-16) | Claude Code (Sonnet 5.5) | Crear el PPT, agregar una portada y actualizarlo | 5 láminas. Con la portada habrían sido 6 y el PDF permite 5: se unió el problema con la lámina de agentes. La IA no vio las láminas renderizadas | Rey pidió la portada y las actualizaciones |
