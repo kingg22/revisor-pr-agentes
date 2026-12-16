@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Secretos y entorno local
+.env
+.env.*
+!.env.example
+
+# Datos generados
+datos/reportes/*
+!datos/reportes/.gitkeep
+datos/chroma/*
+!datos/chroma/.gitkeep
+
+# n8n (datos y credenciales locales)
+.n8n/
+
+# Sistema y editor
+.DS_Store

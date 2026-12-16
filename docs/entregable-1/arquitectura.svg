@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1600" height="1180" fill="#ffffff"/>
+<text x="800" y="44.4" font-size="24" text-anchor="middle" fill="#111827" font-weight="bold">Arquitectura de alto nivel: revisor automático de pull requests con agentes IA</text>
+<polygon points="20,120.0 60,70 210,70 210,170 60,170" fill="#e8f1fd" stroke="#6b93c9" stroke-width="1.5"/>
+<text x="128" y="115.325" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">Capa de</text>
+<text x="128" y="136.575" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">acceso</text>
+<rect x="240" y="70" width="1120" height="100" rx="12" fill="#e8f1fd" stroke="#6b93c9" stroke-width="1.5"/>
+<rect x="258.0" y="87" width="350.6666666666667" height="66" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="433.33333333333337" y="115.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Formulario de revisión</text>
+<text x="433.33333333333337" y="135.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">(autor del PR)</text>
+<rect x="624.6666666666667" y="87" width="350.6666666666667" height="66" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="800.0000000000001" y="115.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Formulario de aprobación</text>
+<text x="800.0000000000001" y="135.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">(aprobador)</text>
+<rect x="991.3333333333334" y="87" width="350.6666666666667" height="66" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="1166.6666666666667" y="115.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Reporte de revisión</text>
+<text x="1166.6666666666667" y="135.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">(veredicto y trazabilidad)</text>
+<polygon points="20,263.0 60,188 210,188 210,338 60,338" fill="#ffedd0" stroke="#d99a3d" stroke-width="1.5"/>
+<text x="128" y="258.325" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">Capa de</text>
+<text x="128" y="279.575" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">orquestación</text>
+<rect x="240" y="188" width="1120" height="150" rx="12" fill="#ffedd0" stroke="#d99a3d" stroke-width="1.5"/>
+<text x="800" y="215.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="bold">n8n (en Docker)</text>
+<rect x="258.0" y="232" width="167.33333333333334" height="86" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="341.6666666666667" y="270.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Recepción</text>
+<text x="341.6666666666667" y="290.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">del PR</text>
+<rect x="441.33333333333337" y="232" width="167.33333333333334" height="86" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="525.0" y="270.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Recolección</text>
+<text x="525.0" y="290.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">de evidencia</text>
+<rect x="624.6666666666667" y="232" width="167.33333333333334" height="86" rx="6" fill="#fff7b8" stroke="#a16207" stroke-width="1.5"/>
+<text x="708.3333333333334" y="260.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Guardrails</text>
+<text x="708.3333333333334" y="280.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">anti prompt</text>
+<text x="708.3333333333334" y="300.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">injection</text>
+<rect x="808.0" y="232" width="167.33333333333334" height="86" rx="6" fill="#fff7b8" stroke="#a16207" stroke-width="1.5"/>
+<text x="891.6666666666666" y="260.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Reglas de</text>
+<text x="891.6666666666666" y="280.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">veredicto</text>
+<text x="891.6666666666666" y="300.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">(sin LLM)</text>
+<rect x="991.3333333333334" y="232" width="167.33333333333334" height="86" rx="6" fill="#fff7b8" stroke="#a16207" stroke-width="1.5"/>
+<text x="1075.0" y="260.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Aprobación</text>
+<text x="1075.0" y="280.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">humana</text>
+<text x="1075.0" y="300.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">(Wait)</text>
+<rect x="1174.6666666666667" y="232" width="167.33333333333334" height="86" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="1258.3333333333335" y="270.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Generación</text>
+<text x="1258.3333333333335" y="290.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">del reporte</text>
+<polygon points="20,420.0 60,356 210,356 210,484 60,484" fill="#dbeafe" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="128" y="415.325" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">Capa de</text>
+<text x="128" y="436.575" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">agentes IA</text>
+<rect x="240" y="356" width="1120" height="128" rx="12" fill="#dbeafe" stroke="#3b6fc4" stroke-width="1.5"/>
+<text x="800" y="383.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="bold">Agentes especializados, sin permisos de escritura</text>
+<rect x="258.0" y="398" width="350.6666666666667" height="68" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="433.33333333333337" y="427.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Agente de especificación</text>
+<text x="433.33333333333337" y="447.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">y tareas</text>
+<rect x="624.6666666666667" y="398" width="350.6666666666667" height="68" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="800.0000000000001" y="427.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Agente</text>
+<text x="800.0000000000001" y="447.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">de pruebas</text>
+<rect x="991.3333333333334" y="398" width="350.6666666666667" height="68" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="1166.6666666666667" y="427.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Agente</text>
+<text x="1166.6666666666667" y="447.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">de estándares</text>
+<polygon points="20,566.0 60,502 210,502 210,630 60,630" fill="#ece4fb" stroke="#7c5cc4" stroke-width="1.5"/>
+<text x="128" y="561.325" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">Capa de</text>
+<text x="128" y="582.575" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">modelos</text>
+<rect x="240" y="502" width="1120" height="128" rx="12" fill="#ece4fb" stroke="#7c5cc4" stroke-width="1.5"/>
+<text x="800" y="529.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="bold">Ollama (local, API HTTP)</text>
+<rect x="258.0" y="544" width="534.0" height="68" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="525.0" y="573.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">LLM de código</text>
+<text x="525.0" y="593.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">qwen2.5-coder:7b</text>
+<rect x="808.0" y="544" width="534.0" height="68" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="1075.0" y="573.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Modelo de embeddings</text>
+<text x="1075.0" y="593.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">nomic-embed-text</text>
+<polygon points="20,712.0 60,648 210,648 210,776 60,776" fill="#dcf5e6" stroke="#3f9b6a" stroke-width="1.5"/>
+<text x="128" y="707.325" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">Capa de</text>
+<text x="128" y="728.575" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">herramientas</text>
+<rect x="240" y="648" width="1120" height="128" rx="12" fill="#dcf5e6" stroke="#3f9b6a" stroke-width="1.5"/>
+<text x="800" y="675.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="bold">Servidor MCP propio en Python (Streamable HTTP)</text>
+<rect x="258.0" y="690" width="259.0" height="68" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="387.5" y="729.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Leer diff del PR</text>
+<rect x="533.0" y="690" width="259.0" height="68" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="662.5" y="719.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Leer contexto aprobado</text>
+<text x="662.5" y="739.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">(especificación y tareas)</text>
+<rect x="808.0" y="690" width="259.0" height="68" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="937.5" y="719.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Ejecutar pruebas</text>
+<text x="937.5" y="739.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">(pytest)</text>
+<rect x="1083.0" y="690" width="259.0" height="68" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="1212.5" y="719.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Buscar estándares</text>
+<text x="1212.5" y="739.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">(RAG)</text>
+<polygon points="20,886.0 60,794 210,794 210,978 60,978" fill="#eef0f4" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="128" y="881.325" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">Capa de</text>
+<text x="128" y="902.575" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">datos</text>
+<rect x="240" y="794" width="1120" height="184" rx="12" fill="#eef0f4" stroke="#8a94a6" stroke-width="1.5"/>
+<path d="M266.0,832 V940 A119.0,16 0 0 0 504.0,940 V832" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<ellipse cx="385" cy="832" rx="119.0" ry="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="385" y="873.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Git: rama base</text>
+<text x="385" y="893.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">especificación, tareas,</text>
+<text x="385" y="913.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">estándares, aprobadores</text>
+<text x="385" y="933.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">CONFIABLE</text>
+<path d="M543.0,832 V940 A119.0,16 0 0 0 781.0,940 V832" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<ellipse cx="662" cy="832" rx="119.0" ry="16" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="662" y="873.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Git: rama del PR</text>
+<text x="662" y="893.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">diff, descripción,</text>
+<text x="662" y="913.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">código y pruebas</text>
+<text x="662" y="933.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">NO CONFIABLE</text>
+<path d="M819.0,832 V940 A119.0,16 0 0 0 1057.0,940 V832" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<ellipse cx="938" cy="832" rx="119.0" ry="16" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="938" y="883.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">ChromaDB</text>
+<text x="938" y="903.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">índice vectorial</text>
+<text x="938" y="923.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">de estándares</text>
+<path d="M1096.0,832 V940 A119.0,16 0 0 0 1334.0,940 V832" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<ellipse cx="1215" cy="832" rx="119.0" ry="16" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="1215" y="893.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Reportes y bitácora</text>
+<text x="1215" y="913.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Markdown / JSON</text>
+<polygon points="20,1071.0 60,996 210,996 210,1146 60,1146" fill="#d6ecf8" stroke="#4a90b8" stroke-width="1.5"/>
+<text x="128" y="1066.325" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">Entorno</text>
+<text x="128" y="1087.575" font-size="17" text-anchor="middle" fill="#111827" font-weight="bold">operativo</text>
+<rect x="240" y="996" width="1120" height="150" rx="12" fill="#d6ecf8" stroke="#4a90b8" stroke-width="1.5"/>
+<text x="800" y="1023.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="bold">Equipo local (macOS)</text>
+<rect x="258.0" y="1040" width="259.0" height="86" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="387.5" y="1088.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Docker: contenedor n8n</text>
+<rect x="533.0" y="1040" width="259.0" height="86" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="662.5" y="1068.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Docker: contenedor</text>
+<text x="662.5" y="1088.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">aislado para pytest</text>
+<text x="662.5" y="1108.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">(sin red, con límite)</text>
+<rect x="808.0" y="1040" width="259.0" height="86" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="937.5" y="1078.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Host: servidor MCP</text>
+<text x="937.5" y="1098.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">(Python)</text>
+<rect x="1083.0" y="1040" width="259.0" height="86" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="1212.5" y="1088.6" font-size="16" text-anchor="middle" fill="#111827" font-weight="normal">Host: Ollama</text>
+<rect x="1376" y="70" width="98" height="1076" rx="12" fill="#f6c9c9" stroke="#b91c1c" stroke-width="1.5"/>
+<g>
+<text transform="translate(1407,608) rotate(-90)" font-size="20" text-anchor="middle" fill="#111827" font-weight="bold">Seguridad y control de permisos</text>
+<text transform="translate(1443,608) rotate(-90)" font-size="15" text-anchor="middle" fill="#111827" font-weight="normal">Mínimo privilegio · contenido del PR como datos · aprobadores autorizados</text>
+</g>
+<rect x="1486" y="70" width="98" height="1076" rx="12" fill="#d3ecc4" stroke="#4d8b31" stroke-width="1.5"/>
+<g>
+<text transform="translate(1517,608) rotate(-90)" font-size="20" text-anchor="middle" fill="#111827" font-weight="bold">Trazabilidad y registro</text>
+<text transform="translate(1553,608) rotate(-90)" font-size="15" text-anchor="middle" fill="#111827" font-weight="normal">Criterio → tarea → código → prueba → resultado · bitácora de decisiones</text>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiMGVkOGNlYS02ZTRiLTRlMDktOGJjNS0zZWRmYmJkOWYyNzgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFoLesVzbZyqd/VPTejPKq8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmYzkwNDdjNi04ZTJlLTRlOTYtYjdmMy02YWQ2ZTU1MTg5ZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNozGnnC3/9E1S9rpnn/cw+EgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggjk+MPhX1V/9LID3uayiclL/o8PHWSbp3Gk+SOTzqssmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHw7skjOnw9+j+cPd+m80KgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINGS8lVHYz17f4QV6tewrH2UNoHNFCDTEneeviD5o/FMZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GT4dZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmIwZWQ4Y2VhLTZlNGItNGUwOS04YmM1LTNlZGZiYmQ5ZjI3OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjZkOGE3ZTY3LTQyM2YtNGQyYS1iMTFiLTlkMWE1ZjM5MTMwM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCOT4w+FfVX/0sgPe5rKJyUv+jw8dZJuncaT5I5POqyyaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggixND8uwS10Eq3ImEbRRpyrAs972z2kOWvSIzQKoN7MmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggh1MdE7XmtttbDX5R+9M18s9DIYcPT+0YEslOwOWDdOt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFfTDdYQBESbmWmLM9OMrVEX0gy0dO9PMEhLeArQz/YmVjvbr5fAVU20e4rFrj40xojV63pGQZ4MjZTCiP+kUWQ=</c2pa:manifest></metadata></svg>
