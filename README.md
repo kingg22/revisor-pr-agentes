@@ -8,7 +8,9 @@ Contrasta cada cambio de una aplicación pequeña en Python con su especificaci�
 
 ## Arquitectura
 
-![Diagrama de arquitectura](docs/entregable-1/diagrama_arquitectura_rey.png)
+![Arquitectura final](docs/arquitectura-final.png)
+
+[Diagrama original](docs/entregable-1/diagrama_arquitectura_rey.png) · [Specs](docs/specs/) · [AI Development Log](docs/ai-log.md) · [Historial de cambios](CHANGELOG.md)
 
 ## Estructura
 
