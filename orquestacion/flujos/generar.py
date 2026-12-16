@@ -59,6 +59,29 @@ def mcp(nombre: str, herramienta: str) -> str:
 def campo(etiqueta: str, obligatorio: bool = True, **extra) -> dict:
     return {"fieldLabel": etiqueta, "requiredField": obligatorio, **extra}
 
+# Aviso visible mientras el botón está deshabilitado (la revisión se hace antes de responder).
+CSS_ESPERA = (
+    "#submit-btn:disabled::after { content: 'Revisando el PR: tarda 1 a 2 minutos, no cierres la pestaña'; "
+    "margin-left: 10px; font-size: 13px; }"
+)
+CSS_REPORTE = (
+    ":root { --container-width: 900px; } table { border-collapse: collapse; width: 100%; font-size: 12px; } "
+    "th, td { border: 1px solid #ccc; padding: 4px 6px; text-align: left; vertical-align: top; } "
+    "h3 { margin: 14px 0 6px; } ul { text-align: left; }"
+)
+# Reporte en la pantalla de aprobación. Todo lo que venga del PR o del modelo se escapa.
+REPORTE_HTML = """={{ (() => {
+const r = $('Reglas de veredicto').first().json;
+const e = v => String(v === null || v === undefined || v === '' ? '—' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const lista = a => a.length ? '<ul>' + a.map(x => '<li>' + e(x) + '</li>').join('') + '</ul>' : '<p>Ninguno.</p>';
+const filas = r.matriz.map(f => '<tr>' + [f.criterio, f.tarea, f.linea ? f.archivo + ':' + f.linea : '', f.prueba, f.resultado, f.estado].map(c => '<td>' + e(c) + '</td>').join('') + '</tr>').join('');
+return '<p>Revisión ' + e($('Recepción').first().json.id) + '</p><h2>Veredicto sugerido: ' + e(r.veredicto) + '</h2>'
+  + '<h3>Motivos</h3>' + (r.motivos.length ? lista(r.motivos) : '<p>Todos los criterios tienen evidencia y las pruebas pasan.</p>')
+  + '<h3>Matriz de trazabilidad</h3><table><tr><th>Criterio</th><th>Tarea</th><th>Archivo:línea</th><th>Prueba</th><th>Resultado</th><th>Estado</th></tr>' + filas + '</table>'
+  + '<h3>Hallazgos de estándares</h3>' + lista(r.hallazgos.map(h => h.estandar + ' en ' + h.archivo + ':' + h.linea + ': ' + h.analisis))
+  + '<h3>Cambios fuera de alcance (informativo)</h3>' + lista(r.fuera_de_alcance);
+})() }}"""
+
 
 def lista(*valores: str) -> dict:
     return {"values": [{"option": v} for v in valores]}
@@ -72,7 +95,7 @@ secuencia = [
         {
             "path": "revisar-pr",
             "formTitle": "Revisar un pull request",
-            "formDescription": "El resultado es un veredicto sugerido: la decisión final es de una persona.",
+            "formDescription": "La revisión tarda 1 a 2 minutos. El resultado es un veredicto sugerido: la decisión final es de una persona.",
             "formFields": {
                 "values": [
                     campo("Repositorio", placeholder="carrito"),
@@ -83,6 +106,8 @@ secuencia = [
                 ]
             },
             "options": {
+                "buttonLabel": "Revisar",
+                "customCss": CSS_ESPERA,
                 "respondWithOptions": {
                     "values": {
                         "formSubmittedText": "Revisión en curso. El reporte y el enlace de aprobación quedarán en datos/reportes/."
@@ -114,6 +139,20 @@ secuencia = [
     ),
 ]
 
+# Primero se muestra el reporte; la decisión se toma en la pantalla siguiente.
+ver_reporte = nodo(
+    "Reporte de revisión",
+    "n8n-nodes-base.wait",
+    1.1,
+    {
+        "resume": "form",
+        "formTitle": "Reporte de la revisión",
+        "formDescription": REPORTE_HTML,
+        "formFields": {"values": []},
+        "options": {"customCss": CSS_REPORTE, "buttonLabel": "Continuar a la decisión"},
+    },
+    webhookId="reporte-pr",
+)
 espera = nodo(
     "Aprobación humana",
     "n8n-nodes-base.wait",
@@ -121,7 +160,7 @@ espera = nodo(
     {
         "resume": "form",
         "formTitle": "Aprobar o rechazar el pull request",
-        "formDescription": f"=Revisión {{{{ {ID} }}}} · veredicto sugerido: {{{{ $('Reglas de veredicto').first().json.veredicto }}}}. Lee el reporte antes de decidir.",
+        "formDescription": f"=Revisión {{{{ {ID} }}}} · veredicto sugerido: {{{{ $('Reglas de veredicto').first().json.veredicto }}}}.",
         "formFields": {
             "values": [
                 campo("Usuario"),
@@ -130,7 +169,7 @@ espera = nodo(
                 campo("Comentario", False, fieldType="textarea"),
             ]
         },
-        "options": {},
+        "options": {"buttonLabel": "Registrar decisión"},
     },
     webhookId="aprobar-pr",
 )
@@ -166,7 +205,7 @@ def a(destino: str) -> list:
     return [{"node": destino, "type": "main", "index": 0}]
 
 
-cadena = [*secuencia, espera, registrar, autorizada]
+cadena = [*secuencia, ver_reporte, espera, registrar, autorizada]
 conexiones = {origen: {"main": [a(destino)]} for origen, destino in zip(cadena, cadena[1:])}
 # Una decisión no autorizada vuelve a esperar; la revisión nunca se cierra sola.
 conexiones[autorizada] = {"main": [[], a(espera)]}

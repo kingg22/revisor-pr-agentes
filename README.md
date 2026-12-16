@@ -57,7 +57,7 @@ En otra terminal:
 
 Abrir http://localhost:5678/form/revisar-pr e indicar repositorio `carrito`, rama base `main` y una rama de PR (p. ej. `pr/cumple`).
 
-Usa Chrome: al terminar la revisión (entre 1 y 2 minutos) la misma pestaña pasa al formulario de aprobación. En el navegador integrado de la app de Claude el envío del formulario falla. Para detener todo: `docker compose down` y `Ctrl+C` en la terminal del servidor.
+Usa Chrome: al terminar la revisión (entre 1 y 2 minutos) la misma pestaña muestra el reporte y, con "Continuar a la decisión", pasa al formulario de aprobación. En el navegador integrado de la app de Claude el envío del formulario falla. Para detener todo: `docker compose down` y `Ctrl+C` en la terminal del servidor.
 
 La aprobación se abre desde el enlace al final de `datos/reportes/<id>/reporte.md`. Se entra con usuario `ana` o `luis` y el código correspondiente de `.env`.
 

@@ -14,7 +14,7 @@
       "parameters": {
         "path": "revisar-pr",
         "formTitle": "Revisar un pull request",
-        "formDescription": "El resultado es un veredicto sugerido: la decisión final es de una persona.",
+        "formDescription": "La revisión tarda 1 a 2 minutos. El resultado es un veredicto sugerido: la decisión final es de una persona.",
         "formFields": {
           "values": [
             {
@@ -44,6 +44,8 @@
           ]
         },
         "options": {
+          "buttonLabel": "Revisar",
+          "customCss": "#submit-btn:disabled::after { content: 'Revisando el PR: tarda 1 a 2 minutos, no cierres la pestaña'; margin-left: 10px; font-size: 13px; }",
           "respondWithOptions": {
             "values": {
               "formSubmittedText": "Revisión en curso. El reporte y el enlace de aprobación quedarán en datos/reportes/."
@@ -360,7 +362,7 @@
     },
     {
       "id": "nodo-12",
-      "name": "Aprobación humana",
+      "name": "Reporte de revisión",
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
@@ -369,8 +371,31 @@
       ],
       "parameters": {
         "resume": "form",
+        "formTitle": "Reporte de la revisión",
+        "formDescription": "={{ (() => {\nconst r = $('Reglas de veredicto').first().json;\nconst e = v => String(v === null || v === undefined || v === '' ? '—' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');\nconst lista = a => a.length ? '<ul>' + a.map(x => '<li>' + e(x) + '</li>').join('') + '</ul>' : '<p>Ninguno.</p>';\nconst filas = r.matriz.map(f => '<tr>' + [f.criterio, f.tarea, f.linea ? f.archivo + ':' + f.linea : '', f.prueba, f.resultado, f.estado].map(c => '<td>' + e(c) + '</td>').join('') + '</tr>').join('');\nreturn '<p>Revisión ' + e($('Recepción').first().json.id) + '</p><h2>Veredicto sugerido: ' + e(r.veredicto) + '</h2>'\n  + '<h3>Motivos</h3>' + (r.motivos.length ? lista(r.motivos) : '<p>Todos los criterios tienen evidencia y las pruebas pasan.</p>')\n  + '<h3>Matriz de trazabilidad</h3><table><tr><th>Criterio</th><th>Tarea</th><th>Archivo:línea</th><th>Prueba</th><th>Resultado</th><th>Estado</th></tr>' + filas + '</table>'\n  + '<h3>Hallazgos de estándares</h3>' + lista(r.hallazgos.map(h => h.estandar + ' en ' + h.archivo + ':' + h.linea + ': ' + h.analisis))\n  + '<h3>Cambios fuera de alcance (informativo)</h3>' + lista(r.fuera_de_alcance);\n})() }}",
+        "formFields": {
+          "values": []
+        },
+        "options": {
+          "customCss": ":root { --container-width: 900px; } table { border-collapse: collapse; width: 100%; font-size: 12px; } th, td { border: 1px solid #ccc; padding: 4px 6px; text-align: left; vertical-align: top; } h3 { margin: 14px 0 6px; } ul { text-align: left; }",
+          "buttonLabel": "Continuar a la decisión"
+        }
+      },
+      "webhookId": "reporte-pr"
+    },
+    {
+      "id": "nodo-13",
+      "name": "Aprobación humana",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "resume": "form",
         "formTitle": "Aprobar o rechazar el pull request",
-        "formDescription": "=Revisión {{ $('Recepción').first().json.id }} · veredicto sugerido: {{ $('Reglas de veredicto').first().json.veredicto }}. Lee el reporte antes de decidir.",
+        "formDescription": "=Revisión {{ $('Recepción').first().json.id }} · veredicto sugerido: {{ $('Reglas de veredicto').first().json.veredicto }}.",
         "formFields": {
           "values": [
             {
@@ -404,17 +429,19 @@
             }
           ]
         },
-        "options": {}
+        "options": {
+          "buttonLabel": "Registrar decisión"
+        }
       },
       "webhookId": "aprobar-pr"
     },
     {
-      "id": "nodo-13",
+      "id": "nodo-14",
       "name": "Registrar decisión",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2860,
+        3080,
         0
       ],
       "parameters": {
@@ -437,12 +464,12 @@
       }
     },
     {
-      "id": "nodo-14",
+      "id": "nodo-15",
       "name": "¿Decisión registrada?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3080,
+        3300,
         0
       ],
       "parameters": {
@@ -593,6 +620,17 @@
       ]
     },
     "Guardar enlace de aprobación": {
+      "main": [
+        [
+          {
+            "node": "Reporte de revisión",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reporte de revisión": {
       "main": [
         [
           {
