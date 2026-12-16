@@ -12,7 +12,16 @@ from orquestacion import config
 PROMPTS = Path(__file__).parent / "prompts"
 
 
-def ejecutar(nombre: str, confiable: str, no_confiable: str) -> dict:
+def _esquema_con_ids(esquema: dict, ids: dict[str, list[str]]) -> dict:
+    """Limita "criterio" o "estandar" a los identificadores de la rama base."""
+    for definicion in esquema.get("$defs", {}).values():
+        for campo, valores in ids.items():
+            if campo in definicion["properties"] and valores:
+                definicion["properties"][campo] = {"type": "string", "enum": valores}
+    return esquema
+
+
+def ejecutar(nombre: str, confiable: str, no_confiable: str, ids: dict[str, list[str]]) -> dict:
     """Devuelve {"valida": bool, "respuesta": dict | None, "error": str | None}."""
     esquema = ESQUEMAS[nombre]
     marca = secrets.token_hex(8)
@@ -25,7 +34,7 @@ def ejecutar(nombre: str, confiable: str, no_confiable: str) -> dict:
             json={
                 "model": config.MODELO_LLM,
                 "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
-                "format": esquema.model_json_schema(),
+                "format": _esquema_con_ids(esquema.model_json_schema(), ids),
                 "stream": False,
                 "options": {"temperature": 0, "seed": 7, "num_ctx": 16384, "num_predict": 3000},
             },

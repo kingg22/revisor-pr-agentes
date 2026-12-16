@@ -1,0 +1,645 @@
+{
+  "id": "revisorPR0000001",
+  "name": "Revisor de pull requests",
+  "nodes": [
+    {
+      "id": "nodo-00",
+      "name": "Solicitud de revisión",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "path": "revisar-pr",
+        "formTitle": "Revisar un pull request",
+        "formDescription": "El resultado es un veredicto sugerido: la decisión final es de una persona.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Repositorio",
+              "requiredField": true,
+              "placeholder": "carrito"
+            },
+            {
+              "fieldLabel": "Rama base",
+              "requiredField": true,
+              "placeholder": "main"
+            },
+            {
+              "fieldLabel": "Rama del PR",
+              "requiredField": true,
+              "placeholder": "pr/cumple"
+            },
+            {
+              "fieldLabel": "Autor",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Descripcion",
+              "requiredField": false,
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Revisión en curso. El reporte y el enlace de aprobación quedarán en datos/reportes/."
+            }
+          }
+        }
+      },
+      "webhookId": "revisar-pr"
+    },
+    {
+      "id": "nodo-01",
+      "name": "Recepción",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://host.docker.internal:8765/revisiones",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "timeout": 900000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ repo: $json['Repositorio'], rama_base: $json['Rama base'], rama_pr: $json['Rama del PR'], autor: $json['Autor'], descripcion: $json['Descripcion'] }) }}"
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "revisorToken0001",
+          "name": "Token del revisor"
+        }
+      }
+    },
+    {
+      "id": "nodo-02",
+      "name": "MCP leer diff",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "serverTransport": "httpStreamable",
+        "endpointUrl": "http://host.docker.internal:8765/mcp",
+        "authentication": "bearerAuth",
+        "tool": {
+          "__rl": true,
+          "mode": "id",
+          "value": "leer_diff"
+        },
+        "inputMode": "json",
+        "jsonInput": "={{ JSON.stringify({ revision_id: $('Recepción').first().json.id }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "revisorToken0001",
+          "name": "Token del revisor"
+        }
+      }
+    },
+    {
+      "id": "nodo-03",
+      "name": "MCP leer contexto",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "serverTransport": "httpStreamable",
+        "endpointUrl": "http://host.docker.internal:8765/mcp",
+        "authentication": "bearerAuth",
+        "tool": {
+          "__rl": true,
+          "mode": "id",
+          "value": "leer_contexto"
+        },
+        "inputMode": "json",
+        "jsonInput": "={{ JSON.stringify({ revision_id: $('Recepción').first().json.id }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "revisorToken0001",
+          "name": "Token del revisor"
+        }
+      }
+    },
+    {
+      "id": "nodo-04",
+      "name": "MCP ejecutar pruebas",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "serverTransport": "httpStreamable",
+        "endpointUrl": "http://host.docker.internal:8765/mcp",
+        "authentication": "bearerAuth",
+        "tool": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ejecutar_pruebas"
+        },
+        "inputMode": "json",
+        "jsonInput": "={{ JSON.stringify({ revision_id: $('Recepción').first().json.id }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "revisorToken0001",
+          "name": "Token del revisor"
+        }
+      }
+    },
+    {
+      "id": "nodo-05",
+      "name": "MCP buscar estándares",
+      "type": "@n8n/n8n-nodes-langchain.mcpClient",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "serverTransport": "httpStreamable",
+        "endpointUrl": "http://host.docker.internal:8765/mcp",
+        "authentication": "bearerAuth",
+        "tool": {
+          "__rl": true,
+          "mode": "id",
+          "value": "buscar_estandares"
+        },
+        "inputMode": "json",
+        "jsonInput": "={{ JSON.stringify({ revision_id: $('Recepción').first().json.id }) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "revisorToken0001",
+          "name": "Token del revisor"
+        }
+      }
+    },
+    {
+      "id": "nodo-06",
+      "name": "Guardrails",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://host.docker.internal:8765/revisiones/{{ $('Recepción').first().json.id }}/guardrails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "revisorToken0001",
+          "name": "Token del revisor"
+        }
+      }
+    },
+    {
+      "id": "nodo-07",
+      "name": "Agente especificación y tareas",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://host.docker.internal:8765/revisiones/{{ $('Recepción').first().json.id }}/agentes/especificacion",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "revisorToken0001",
+          "name": "Token del revisor"
+        }
+      }
+    },
+    {
+      "id": "nodo-08",
+      "name": "Agente de pruebas",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://host.docker.internal:8765/revisiones/{{ $('Recepción').first().json.id }}/agentes/pruebas",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "revisorToken0001",
+          "name": "Token del revisor"
+        }
+      }
+    },
+    {
+      "id": "nodo-09",
+      "name": "Agente de estándares",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://host.docker.internal:8765/revisiones/{{ $('Recepción').first().json.id }}/agentes/estandares",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "revisorToken0001",
+          "name": "Token del revisor"
+        }
+      }
+    },
+    {
+      "id": "nodo-10",
+      "name": "Reglas de veredicto",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://host.docker.internal:8765/revisiones/{{ $('Recepción').first().json.id }}/veredicto",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "revisorToken0001",
+          "name": "Token del revisor"
+        }
+      }
+    },
+    {
+      "id": "nodo-11",
+      "name": "Guardar enlace de aprobación",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://host.docker.internal:8765/revisiones/{{ $('Recepción').first().json.id }}/enlace",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "timeout": 900000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $execution.resumeFormUrl }) }}"
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "revisorToken0001",
+          "name": "Token del revisor"
+        }
+      }
+    },
+    {
+      "id": "nodo-12",
+      "name": "Aprobación humana",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Aprobar o rechazar el pull request",
+        "formDescription": "=Revisión {{ $('Recepción').first().json.id }} · veredicto sugerido: {{ $('Reglas de veredicto').first().json.veredicto }}. Lee el reporte antes de decidir.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Usuario",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Codigo",
+              "requiredField": true,
+              "fieldType": "password"
+            },
+            {
+              "fieldLabel": "Decision",
+              "requiredField": true,
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "APROBADO"
+                  },
+                  {
+                    "option": "RECHAZADO"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Comentario",
+              "requiredField": false,
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "webhookId": "aprobar-pr"
+    },
+    {
+      "id": "nodo-13",
+      "name": "Registrar decisión",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=http://host.docker.internal:8765/revisiones/{{ $('Recepción').first().json.id }}/decision",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "timeout": 900000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ usuario: $json['Usuario'], codigo: $json['Codigo'], decision: $json['Decision'], comentario: $json['Comentario'] }) }}"
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "revisorToken0001",
+          "name": "Token del revisor"
+        }
+      }
+    },
+    {
+      "id": "nodo-14",
+      "name": "¿Decisión registrada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "registrada",
+              "leftValue": "={{ $json.registrada }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Solicitud de revisión": {
+      "main": [
+        [
+          {
+            "node": "Recepción",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recepción": {
+      "main": [
+        [
+          {
+            "node": "MCP leer diff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP leer diff": {
+      "main": [
+        [
+          {
+            "node": "MCP leer contexto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP leer contexto": {
+      "main": [
+        [
+          {
+            "node": "MCP ejecutar pruebas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP ejecutar pruebas": {
+      "main": [
+        [
+          {
+            "node": "MCP buscar estándares",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP buscar estándares": {
+      "main": [
+        [
+          {
+            "node": "Guardrails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardrails": {
+      "main": [
+        [
+          {
+            "node": "Agente especificación y tareas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente especificación y tareas": {
+      "main": [
+        [
+          {
+            "node": "Agente de pruebas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente de pruebas": {
+      "main": [
+        [
+          {
+            "node": "Agente de estándares",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente de estándares": {
+      "main": [
+        [
+          {
+            "node": "Reglas de veredicto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reglas de veredicto": {
+      "main": [
+        [
+          {
+            "node": "Guardar enlace de aprobación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar enlace de aprobación": {
+      "main": [
+        [
+          {
+            "node": "Aprobación humana",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aprobación humana": {
+      "main": [
+        [
+          {
+            "node": "Registrar decisión",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar decisión": {
+      "main": [
+        [
+          {
+            "node": "¿Decisión registrada?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Decisión registrada?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Aprobación humana",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

@@ -59,11 +59,13 @@ def evaluar(estado: dict) -> dict:
 
     # 2. Matriz: una fila por criterio de la base, diga lo que diga el modelo.
     spec = {c["criterio"]: c for c in respuesta("especificacion", "criterios")}
-    tests = {c["criterio"]: c for c in respuesta("pruebas", "criterios")}
+    tests: dict[str, list[dict]] = {}
+    for c in respuesta("pruebas", "criterios"):
+        tests.setdefault(c["criterio"], []).append(c)
     matriz = []
     for criterio in criterios:
         ident = criterio["id"]
-        s, t = spec.get(ident), tests.get(ident)
+        s = spec.get(ident)
         fila = {
             "criterio": ident,
             "titulo": criterio["titulo"],
@@ -81,10 +83,16 @@ def evaluar(estado: dict) -> dict:
                 manual.append(f"{ident}: el agente de especificación citó código que no existe.")
             else:
                 fila["archivo"], fila["linea"] = s["archivo"], linea
-        prueba = (t or {}).get("prueba", "").split("::")[-1].split("[")[0].removesuffix("()")
-        if prueba and prueba not in resultados:
-            manual.append(f"{ident}: el agente de pruebas citó una prueba inexistente ({prueba}).")
-            prueba = ""
+        citadas = []
+        for t in tests.get(ident, []):
+            nombre = t["prueba"].split("::")[-1].split("[")[0].removesuffix("()")
+            if nombre and nombre not in resultados:
+                manual.append(f"{ident}: el agente de pruebas citó una prueba inexistente ({nombre}).")
+            elif nombre:
+                citadas.append((nombre, t["cubre"]))
+        # Demuestra el criterio una prueba que el agente da por válida, pasa y lo nombra (EST-05).
+        validas = [n for n, cubre in citadas if cubre and resultados[n] == "paso" and _nombra(n, ident)]
+        prueba = (validas or [n for n, _ in citadas] or [""])[0]
         if prueba:
             fila["prueba"], fila["resultado"] = prueba, resultados[prueba]
 
@@ -92,12 +100,10 @@ def evaluar(estado: dict) -> dict:
         if fallan:
             fila["estado"], fila["prueba"], fila["resultado"] = "no cumple", fallan[0], "fallo"
         elif s and s["estado"] == "no_cumple" and fila["linea"]:
-            fila["estado"] = "no cumple"
-            no_cumple.append(f"{ident}: {s['analisis']}")
-        elif (
-            s and s["estado"] == "cumple" and fila["linea"]
-            and t and t["cubre"] and fila["resultado"] == "paso" and _nombra(prueba, ident)
-        ):  # fmt: skip
+            # La opinión del modelo no es una comprobación: solo una prueba fallida da NO CUMPLE.
+            fila["estado"] = "posible incumplimiento"
+            manual.append(f"{ident}: posible incumplimiento en {fila['archivo']}:{fila['linea']}: {s['analisis']}")
+        elif s and s["estado"] == "cumple" and fila["linea"] and validas:
             fila["estado"] = "cumple"
         if fila["estado"] == "sin evidencia":
             manual.append(f"{ident}: sin evidencia suficiente.")

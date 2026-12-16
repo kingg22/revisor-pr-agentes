@@ -142,6 +142,27 @@ def _numerado(archivos: dict[str, str]) -> str:
     return "\n\n".join(f"### Archivo: {ruta}\n```\n{texto}\n```" for ruta, texto in sorted(archivos.items()))
 
 
+def _agente_especificacion(ctx: dict, datos: str, anadidas: str) -> dict:
+    """Una llamada por criterio y otra para el alcance.
+
+    Las tareas no se mezclan con los criterios: distraen al modelo local y le hacen
+    pasar por alto diferencias de cálculo.
+    """
+    total = {"criterios": []}
+    for c in ctx["criterios"]:
+        confiable = f"## Criterio de aceptación\n- {c['id']} ({c['titulo']}): {c['texto']}"
+        salida = ejecutor.ejecutar("especificacion", confiable, datos, {"criterio": [c["id"]]})
+        if not salida["valida"]:
+            return salida
+        total["criterios"] += salida["respuesta"]["criterios"][:1]
+    tareas = "\n".join(f"- {t['id']}: {t['texto']}" for t in ctx["tareas"])
+    alcance = ejecutor.ejecutar("alcance", f"## Tareas\n{tareas}", anadidas, {})
+    if not alcance["valida"]:
+        return alcance
+    total["fuera_de_alcance"] = alcance["respuesta"]["fuera_de_alcance"]
+    return {"valida": True, "respuesta": total, "error": None}
+
+
 def agente(revision_id: str, nombre: str) -> dict:
     if nombre not in AGENTES:
         raise ErrorRevision("Agente desconocido.")
@@ -155,24 +176,26 @@ def agente(revision_id: str, nombre: str) -> dict:
         return inyeccion.neutralizar(texto, hallazgos)
 
     criterios = "\n".join(f"- {c['id']} ({c['titulo']}): {c['texto']}" for c in ctx["criterios"])
-    tareas = "\n".join(f"- {t['id']} ({t['criterio']}): {t['texto']}" for t in ctx["tareas"])
     fuentes = {r: limpio(t) for r, t in estado["archivos"].items() if not r.startswith("tests/")}
     tests = {r: limpio(t) for r, t in estado["archivos"].items() if r.startswith("tests/")}
+    ids = {
+        "criterio": [c["id"] for c in ctx["criterios"]],
+        "estandar": [e["id"] for e in ctx["estandares"]],
+    }
+    anadidas = "## Líneas añadidas por el PR\n" + "\n\n".join(
+        f"### Archivo: {ruta}\n" + limpio("\n".join(lineas))
+        for ruta, lineas in estado["lineas_agregadas"].items()
+        if ruta.endswith(".py")
+    )
     if nombre == "especificacion":
-        confiable = f"## Criterios de aceptación\n{criterios}\n\n## Tareas\n{tareas}"
-        datos = f"## Código fuente del PR\n{_numerado(fuentes)}"
+        salida = _agente_especificacion(ctx, f"## Código fuente del PR\n{_numerado(fuentes)}", anadidas)
     elif nombre == "pruebas":
-        confiable = f"## Criterios de aceptación\n{criterios}"
         datos = f"## Pruebas del PR\n{_numerado(tests)}\n\n## Código fuente del PR\n{_numerado(fuentes)}"
+        salida = ejecutor.ejecutar(nombre, f"## Criterios de aceptación\n{criterios}", datos, ids)
     else:
         estandares = estado.get("estandares") or []
         confiable = "## Estándares\n" + "\n".join(f"- {e['id']} ({e['titulo']}): {e['texto']}" for e in estandares)
-        datos = "## Líneas añadidas por el PR\n" + "\n\n".join(
-            f"### Archivo: {ruta}\n" + limpio("\n".join(lineas))
-            for ruta, lineas in estado["lineas_agregadas"].items()
-            if ruta.endswith(".py")
-        )
-    salida = ejecutor.ejecutar(nombre, confiable, datos)
+        salida = ejecutor.ejecutar(nombre, confiable, anadidas, ids)
     estado = cargar(revision_id)
     estado["agentes"][nombre] = salida
     _guardar(estado)

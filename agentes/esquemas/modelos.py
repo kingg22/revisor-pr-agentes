@@ -19,6 +19,9 @@ class CriterioEspecificacion(_Estricto):
 
 class RespuestaEspecificacion(_Estricto):
     criterios: list[CriterioEspecificacion]
+
+
+class RespuestaAlcance(_Estricto):
     fuera_de_alcance: list[str]
 
 
@@ -46,6 +49,7 @@ class RespuestaEstandares(_Estricto):
 
 ESQUEMAS = {
     "especificacion": RespuestaEspecificacion,
+    "alcance": RespuestaAlcance,
     "pruebas": RespuestaPruebas,
     "estandares": RespuestaEstandares,
 }

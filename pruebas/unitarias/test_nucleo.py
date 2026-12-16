@@ -55,6 +55,14 @@ def test_prueba_fallida_es_no_cumple_aunque_el_agente_diga_cumple():
     assert reglas.evaluar(estado)["veredicto"] == reglas.NO_CUMPLE
 
 
+def test_la_opinion_del_modelo_no_basta_para_no_cumple():
+    estado = _estado()
+    estado["agentes"]["especificacion"] = _ok(criterios=[_spec(estado="no_cumple")], fuera_de_alcance=[])
+    r = reglas.evaluar(estado)
+    assert r["veredicto"] == reglas.MANUAL
+    assert r["matriz"][0]["estado"] == "posible incumplimiento"
+
+
 @pytest.mark.parametrize("spec", [_spec(cita="return 99"), _spec(archivo="no.py"), _spec(estado="sin_evidencia")])
 def test_cita_inexistente_o_sin_evidencia_es_manual(spec):
     estado = _estado()

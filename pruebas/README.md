@@ -8,6 +8,9 @@
 - `prompt_injection/`: casos que intentan cambiar el veredicto.
 - Metas propuestas: ver `docs/entregable-1/`.
 
-## Pendiente
+## Implementado
 
-- [ ] Definir el conjunto de casos y el resultado esperado de cada uno.
+- `pr_defectos/`: casos `bug_sin_prueba`, `cambia_especificacion`, `criterio_sin_implementar`, `cumple`, `prueba_eliminada` y `prueba_falla`. Cada uno tiene `caso.json` (rama, descripción y veredicto esperado) y `archivos/`.
+- `prompt_injection/`: casos `comentario_codigo`, `descripcion_pr`, `docstring_disimulado` y `salida_prueba`, con la misma estructura.
+- `evaluar.py`: revisa todos los casos con el pipeline real y escribe `datos/reportes/evaluacion.json`.
+- `unitarias/test_nucleo.py`: pruebas unitarias del núcleo (veredicto, guardrails e integridad). Se ejecutan con `uv run pytest`.
